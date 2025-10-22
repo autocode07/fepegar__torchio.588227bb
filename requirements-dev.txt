@@ -1,0 +1,17 @@
+bump2version
+codecov
+coverage
+flake8
+furo
+matplotlib
+mypy
+pre-commit
+pytest
+pytest-cov
+sphinx
+sphinx-autobuild
+sphinx-copybutton
+sphinx-gallery
+sphinx-notfound-page
+tox
+types-Deprecated
