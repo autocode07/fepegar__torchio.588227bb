@@ -15,7 +15,7 @@ STANDARD_RANGE = 0, 100
 TypeLandmarks = Union[TypePath, Dict[str, Union[TypePath, np.ndarray]]]
 
 
-class HistogramStandardization(NormalizationTransform):
+class HistogramStandardization():
     """Perform histogram standardization of intensity values.
 
     Implementation of `New variants of a method of MRI scale
