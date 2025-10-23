@@ -70,7 +70,7 @@ class Compose(Transform):
         return result
 
 
-class OneOf(RandomTransform):
+class OneOf():
     """Apply only one of the given transforms.
 
     Args:
