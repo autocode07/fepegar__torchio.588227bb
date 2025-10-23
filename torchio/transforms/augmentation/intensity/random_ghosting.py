@@ -146,30 +146,6 @@ class Ghosting(IntensityTransform, FourierTransform):
         self.restore = restore
         self.args_names = 'num_ghosts', 'axis', 'intensity', 'restore'
 
-    def apply_transform(self, subject: Subject) -> Subject:
-        axis = self.axis
-        num_ghosts = self.num_ghosts
-        intensity = self.intensity
-        restore = self.restore
-        for name, image in self.get_images_dict(subject).items():
-            if self.arguments_are_dict():
-                axis = self.axis[name]
-                num_ghosts = self.num_ghosts[name]
-                intensity = self.intensity[name]
-                restore = self.restore[name]
-            transformed_tensors = []
-            for tensor in image.data:
-                transformed_tensor = self.add_artifact(
-                    tensor,
-                    num_ghosts,
-                    axis,
-                    intensity,
-                    restore,
-                )
-                transformed_tensors.append(transformed_tensor)
-            image.set_data(torch.stack(transformed_tensors))
-        return subject
-
     def add_artifact(
             self,
             tensor: torch.Tensor,
