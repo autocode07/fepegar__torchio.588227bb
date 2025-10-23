@@ -54,7 +54,5 @@ class RandomTransform(Transform):
         return torch.randint(0, 2**31, (1,)).item()
 
     def sample_uniform_sextet(self, params):
-        results = []
-        for (a, b) in zip(params[::2], params[1::2]):
-            results.append(self.sample_uniform(a, b))
-        return torch.Tensor(results)
+        """TODO: Implement this function"""
+        return [self.sample_uniform(a, b) for a, b in params]
